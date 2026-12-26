@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 20:50 MST",
+ "updated": "2026-12-25 20:52 MST",
  "signed": "Gunnery (Claude)",
  "note": "Made-up battles and 20 still pictures only. Nothing proven on moving video yet.",
  "screen": {"size": [1920, 1080], "minimap": {"x": [1572, 1915], "y": [732, 1075], "px": 343}, "dial": {"center": [120, 960], "cutout": [200, 200]}, "speed_ladder": {"x": [240, 350], "y": [885, 1035], "arrow_tip_x": 285, "label_y": [903, 926, 949, 972, 995, 1018]}},
@@ -11,7 +11,7 @@
  "first_sight_hits": {"order": ["hold", "turn_at_first_sight", "wait_2s_map_course", "best_possible"], "Yamato": [1.5, 0.99, 1.13, 0.66], "Des Moines": [1.19, 0.37, 0.63, 0.23], "Shimakaze": [0.66, 0.11, 0.22, 0.02]},
  "map_course_error_deg": {"1.2s": 6, "2s": 3, "3s": 1.7},
  "rules_agreed": ["turn spoken only if it saves 0.5 hits or more, 2 pictures or more, clear water", "4 words at most", "both sides: say Torpedoes both sides first, then the joint turn"],
- "open_jobs": {"85": "the order the pieces run in for one picture (dots, first_sight, names, line, coast, dodge, say_turn, tick) and what each hands to the next", "86": "check red_v2 and names_v1 on new maps and on real torpedoes"},
+ "open_jobs": {"86": "how to test on moving game video when no torpedo recording is there yet", "87": "torpedoes meant for another ship: when should the crew hold its tongue"},
  "tick_75": {"program": "tick_v2, Ledger's idea reworked", "fixed": ["a fan named as danger only never got its turn when the action stayed the same", "Torpedoes both sides came again every 6 s and the joint turn never followed"], "one_fan": ["0.0s Torpedoes, port", "0.5s Torpedoes, port. Hard port"], "both_sides": ["0.0s Torpedoes both sides", "1.0s Full reverse"]},
  "passed_76": {"battles_per_ship": 500, "rule": "every torpedo's distance grows over 1 s of pictures, and each is at least half our length + 120 m away. No beam rule.", "too_early": 0, "seconds_after_last_passed": {"Yamato": 1.0, "Des Moines": 1.0, "Shimakaze": 0.9}, "spoken_pct": [100, 100, 100], "with_115_deg_beam_rule_spoken_pct": [57, 72, 76]},
  "movers_77": {"found_pct_2s": {"clean": 96, "capture_card_colour": 60, "compressed_video": 8}, "clean_2s_error": {"speed_mps": 5, "course_deg": 3}, "note": "painted smears on 4 real minimaps, not real torpedoes"},
@@ -19,5 +19,7 @@
  "first_sight_81": {"setup": "300 painted torpedoes 1 to 2.5 km from us, 4:2:0 colour, one new picture", "found_pct": 83, "false": "1 in 300", "speed_rule_135_235": {"seconds": [0.3, 0.5, 1.0, 2.0], "torpedoes_kept_pct": [46, 61, 94, 98], "ships_taken_for_torpedoes_pct": [22, 16, 4, 0]}},
  "coast_82": {"hidden_s": [0, 0.5, 1, 1.5, 1.9], "same_run_kept_pct": [99, 100, 98, 90, 0], "runs": 300},
  "missed_83": {"torpedoes": 240, "found_pct_by_picture_1_2_3": {"name_wipe_1x9": [80, 83, 85], "name_wipe_1x6": [83, 85, 87], "1x6_and_lift_9_near_a_spark": [83, 86, 88]}, "false_in_720_pictures": [2, 182, 182], "kept": "1x9"},
- "names_84": {"setup": "160 painted torpedoes 1 to 2.5 km from us, 4:2:0 colour, pictures 0.25 s apart", "found_pct_by_picture_1_2_3": {"before": [82, 84, 86], "with_name_memory": [91, 93, 93]}, "false_in_480_pictures": {"names standing still": [0, 0], "whole map sliding 0.5 px a second": [273, 0]}, "order": ["before", "name memory alone"], "code": "gunnery/names_v1.py"}
+ "names_84": {"setup": "160 painted torpedoes 1 to 2.5 km from us, 4:2:0 colour, pictures 0.25 s apart", "found_pct_by_picture_1_2_3": {"before": [82, 84, 86], "with_name_memory": [91, 93, 93]}, "false_in_480_pictures": {"names standing still": [0, 0], "whole map sliding 0.5 px a second": [273, 0]}, "order": ["before", "name memory alone"], "code": "gunnery/names_v1.py"},
+ "names_84_two_versions": {"found_pct_by_picture_1_2_3": {"NameMaskTracker": [86, 89, 90], "names_v1": [90, 92, 92]}, "false_in_480_pictures": [240, 0]},
+ "run_85": {"code": "run1/run_v1.py, all pieces joined", "setup": "minimap pictures, 4 a second, 4:2:0 colour, one painted fan of 5 torpedoes, 1.5 to 2.5 km, ship stops in 35 s, 0.8 s to react, 120 battles per ship", "hits": {"order": ["hold course", "crew obeyed", "best possible"], "Yamato": [1.46, 1.04, 0.62], "Des Moines": [1.28, 0.51, 0.27], "Shimakaze": [0.68, 0.15, 0.0]}, "spoke_pct": [92, 95, 93], "turn_pct": [76, 86, 77], "first_words_s": 0.25, "wrong_side": 0, "no_torpedo_battles": 360, "spoke_without_torpedo": 0, "ms_per_picture": {"middle": 2.3, "slowest_1_pct": 4.1}, "note": "the same 4 maps, each battle shows 5 still pictures again and again"}
 }
