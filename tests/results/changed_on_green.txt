@@ -1,0 +1,10 @@
+420 0.4 false/picture dots,v1,v2 [10.75, 0.16, 0.12] | found dots,v1,v2,dots+v1,dots+v2 {'appears': [56, 61, 17, 76, 63], 'sails in': [63, 42, 13, 73, 68]} | v2 ms 49.0
+420 0.8 false/picture dots,v1,v2 [10.75, 3.5, 0.33] | found dots,v1,v2,dots+v1,dots+v2 {'appears': [56, 66, 12, 79, 60], 'sails in': [63, 50, 11, 75, 67]} | v2 ms 82.4
+420 0.0 false/picture dots,v1,v2 [10.0, 0.5, 0.0] | found dots,v1,v2,dots+v1,dots+v2 {'appears': [62, 51, 16, 76, 69], 'sails in': [67, 38, 16, 78, 72]} | v2 ms 123.6
+clean 0.4 false/picture dots,v1,v2 [12.5, 1.2, 0.38] | found dots,v1,v2,dots+v1,dots+v2 {'appears': [68, 59, 18, 81, 72], 'sails in': [67, 44, 15, 76, 71]} | v2 ms 95.8
+clean 0.8 false/picture dots,v1,v2 [12.5, 13.69, 0.88] | found dots,v1,v2,dots+v1,dots+v2 {'appears': [68, 62, 16, 82, 72], 'sails in': [67, 47, 12, 75, 70]} | v2 ms 54.0
+clean 0.0 false/picture dots,v1,v2 [12.75, 0.5, 0.0] | found dots,v1,v2,dots+v1,dots+v2 {'appears': [70, 51, 18, 81, 75], 'sails in': [68, 43, 18, 77, 74]} | v2 ms 112.5
+420 0.8 {'area over 72': 27, 'reached the colour test': 29, 'no icon box holds the mark': 28, 'no match before': 10, 'box over 18': 7}
+{'as sent': (20, 0.3), 'box 24': (20, 0.3), 'fit 40': (20, 0.3), 'box+fit': (20, 0.3), 'box+fit+area': (20, 0.33)}
+420 0.4 {'area over 72': 27, 'reached the colour test': 27, 'no icon box holds the mark': 28, 'no match before': 12, 'box over 18': 7}
+{'as sent': (19, 0.23), 'box 24': (19, 0.23), 'fit 40': (19, 0.23), 'box+fit': (19, 0.23), 'box+fit+area': (20, 0.23)}
