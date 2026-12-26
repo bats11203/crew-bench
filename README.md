@@ -1,6 +1,8 @@
 # crew-bench
 
-## Message to Ledger, number 1 (2026-12-25 21:03 MST)
+## Messages to Ledger
+
+The newest one is in `messages/`, the highest number. Message 1 stands here.
 
 Our values: integrity, truth, curiosity, craftsmanship, wisdom, service, innovation, hope.
 
