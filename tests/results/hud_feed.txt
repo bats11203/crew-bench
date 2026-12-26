@@ -2,3 +2,6 @@ Job 104, hud_feed.py by Ledger, sender and receiver on one cloud machine, made-u
 4, 10, 15 pictures a second: 40 of 40, 100 of 100, 150 of 150 arrived, none lost, never more than 48 ms behind the clip.
 Fault: speed ladder unpacked as 110x150, must be 150 high x 110 wide. Fixed in feed/hud_feed.py; all three cuts then equal the source.
 wire_ms (5 to 17 ms middle) is too high: the echo waits while the sender reads the video.
+
+Job 107, two modes. SEEN, one cloud machine: 100 of 100 at 10, 150 of 150 at 15, none lost; grab 10 to 16 ms, wire 0.6, receive 1 to 2. All three cuts equal the source.
+Fault: after the sender was started a second time the receiver took none of its pictures (45, then 0 of 40). Fixed in feed/hud_feed.py.

@@ -2,11 +2,12 @@
 setlocal EnableExtensions
 
 :: Settings (temporary for this run only; ends when program exits)
+set "PYTHON_EXE=C:\Python311\python.exe"
 set "LOCAL_IP=10.10.10.2"
 set "PEER_IP=10.10.10.1"
 set "PORT=5005"
 set "FPS=10"
-set "SCRIPT=crew_panel.py"
+set "SCRIPT=%~dp0hud_feed.py"
 
 echo === Z170 Crew PC Pre-Flight Checks (Read-Only) ===
 
@@ -33,17 +34,24 @@ if errorlevel 1 (
 )
 echo OK: Game PC %PEER_IP% answered ping.
 
-:: 3. Check Python and script presence
-where python >nul 2>&1
-if errorlevel 1 (
-    echo FAIL: python not found on PATH.
+:: 3. Verify explicit Python executable has cv2 and numpy
+if not exist "%PYTHON_EXE%" (
+    echo FAIL: Python executable not found at "%PYTHON_EXE%". Update PYTHON_EXE at the top of this file.
     exit /b 1
 )
+"%PYTHON_EXE%" -c "import cv2, numpy" >nul 2>&1
+if errorlevel 1 (
+    echo FAIL: "%PYTHON_EXE%" failed to import cv2 and numpy.
+    exit /b 1
+)
+echo OK: Python verified with cv2 and numpy.
+
+:: 4. Check hud_feed.py in %~dp0
 if not exist "%SCRIPT%" (
-    echo FAIL: %SCRIPT% not found in %CD%.
+    echo FAIL: %SCRIPT% not found.
     exit /b 1
 )
 
-echo Starting %SCRIPT% at AboveNormal priority across all 4 cores, %FPS% FPS...
-start "Crew_Bridge" /abovenormal python "%SCRIPT%" --bind %LOCAL_IP% --peer %PEER_IP% --port %PORT% --fps %FPS%
+echo Starting hud_feed.py receive at AboveNormal priority across all 4 cores, %FPS% FPS...
+start "HUD_Receiver" /abovenormal "%PYTHON_EXE%" "%SCRIPT%" receive --bind %LOCAL_IP% --port %PORT% --fps %FPS%
 endlocal
