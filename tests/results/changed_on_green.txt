@@ -8,3 +8,7 @@ clean 0.0 false/picture dots,v1,v2 [12.75, 0.5, 0.0] | found dots,v1,v2,dots+v1,
 {'as sent': (20, 0.3), 'box 24': (20, 0.3), 'fit 40': (20, 0.3), 'box+fit': (20, 0.3), 'box+fit+area': (20, 0.33)}
 420 0.4 {'area over 72': 27, 'reached the colour test': 27, 'no icon box holds the mark': 28, 'no match before': 12, 'box over 18': 7}
 {'as sent': (19, 0.23), 'box 24': (19, 0.23), 'fit 40': (19, 0.23), 'box+fit': (19, 0.23), 'box+fit+area': (20, 0.23)}
+
+Job 103, confirm_on_green after job 101, capture-card colour, icons 0.8 px/s, 160 marks:
+false marks a picture 3.5 -> 0.5; found alone 66 -> 55 (appears), 50 -> 31 (sails in); with dots() 79 -> 78 and 75 -> 71; 5.8 ms a picture (middle), 17.8 worst
+Clean colour, 0.8 px/s: 13.69 -> 1.88; with dots() 82 -> 80 and 75 -> 72; 10.1 ms, 46 worst
