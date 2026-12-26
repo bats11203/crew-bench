@@ -1,1 +1,7 @@
 __pycache__/
+voice/raw/
+voice/ready/
+voice/ready_urgent/
+crew_settings.json
+settings_history/
+*.so

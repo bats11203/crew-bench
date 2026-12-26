@@ -1,0 +1,3 @@
+Shimakaze | none | hits aimed 0.76 both sides 1.49 other 0.00 | aground % 26.4 | orders: other 0.00 none 0.00 | lines a battle 0.0 | n 250
+Shimakaze | v5 ship+land+lookout 25 | hits aimed 0.32 both sides 0.80 other 0.00 | aground % 2.0 | orders: other 0.86 none 0.25 | lines a battle 4.4 | n 250
+ms 5.5 8.6

@@ -1,0 +1,7 @@
+Yamato | none | hits aimed 1.58 both sides 3.47 other 0.00 | aground % 16.0 | orders: other 0.00 none 0.00 | lines a battle 0.0 | n 200
+Yamato | v3 at first sight | hits aimed 1.33 both sides 2.92 other 0.00 | aground % 15.5 | orders: other 1.08 none 0.00 | lines a battle 3.5 | n 200
+Yamato | v3, 1 s and 8 s | hits aimed 1.36 both sides 2.79 other 0.00 | aground % 16.0 | orders: other 0.18 none 0.00 | lines a battle 2.6 | n 200
+Yamato | v4 ship | hits aimed 1.31 both sides 2.50 other 0.00 | aground % 16.5 | orders: other 0.05 none 0.00 | lines a battle 2.3 | n 200
+Yamato | v4 land | hits aimed 1.36 both sides 2.82 other 0.00 | aground % 14.0 | orders: other 0.46 none 0.33 | lines a battle 2.7 | n 200
+Yamato | v4 ship+land+lookout | hits aimed 1.33 both sides 2.61 other 0.00 | aground % 13.5 | orders: other 0.33 none 0.33 | lines a battle 4.7 | n 200
+ms 5.4 8.9

@@ -1,0 +1,4 @@
+Yamato | v5 ship+land+lookout 25 | hits aimed 1.40 both sides 2.58 other 0.00 | aground % 4.0 | orders: other 0.31 none 0.27 | lines a battle 4.1 | n 200
+Yamato | v5 ship+land+lookout 45 | hits aimed 1.35 both sides 2.66 other 0.00 | aground % 3.5 | orders: other 0.44 none 0.31 | lines a battle 4.2 | n 200
+Yamato | v5 ship+land+lookout 70 | hits aimed 1.38 both sides 2.71 other 0.00 | aground % 3.5 | orders: other 0.69 none 0.51 | lines a battle 4.4 | n 200
+ms 5.6 8.0

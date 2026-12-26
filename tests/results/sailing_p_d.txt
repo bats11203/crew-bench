@@ -1,0 +1,4 @@
+Des Moines | v5 ship+land+lookout 25 | hits aimed 0.87 both sides 1.79 other 0.00 | aground % 2.5 | orders: other 0.38 none 0.27 | lines a battle 4.2 | n 200
+Des Moines | v5 ship+land+lookout 45 | hits aimed 0.88 both sides 1.66 other 0.00 | aground % 1.5 | orders: other 0.62 none 0.40 | lines a battle 4.4 | n 200
+Des Moines | v5 ship+land+lookout 70 | hits aimed 0.88 both sides 1.66 other 0.00 | aground % 3.0 | orders: other 0.95 none 0.69 | lines a battle 4.6 | n 200
+ms 5.6 8.1

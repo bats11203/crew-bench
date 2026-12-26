@@ -1,0 +1,7 @@
+Des Moines | none | hits aimed 1.36 both sides 2.55 other 0.03 | aground % 20.0 | orders: other 0.00 none 0.00 | lines a battle 0.0 | n 200
+Des Moines | v3 at first sight | hits aimed 0.86 both sides 1.58 other 0.03 | aground % 19.5 | orders: other 1.28 none 0.00 | lines a battle 3.8 | n 200
+Des Moines | v3, 1 s and 8 s | hits aimed 0.92 both sides 1.74 other 0.03 | aground % 20.0 | orders: other 0.23 none 0.00 | lines a battle 2.8 | n 200
+Des Moines | v4 ship | hits aimed 0.83 both sides 1.45 other 0.03 | aground % 20.0 | orders: other 0.13 none 0.00 | lines a battle 2.2 | n 200
+Des Moines | v4 land | hits aimed 0.92 both sides 1.87 other 0.00 | aground % 8.5 | orders: other 0.56 none 0.27 | lines a battle 2.8 | n 200
+Des Moines | v4 ship+land+lookout | hits aimed 0.81 both sides 1.66 other 0.00 | aground % 9.5 | orders: other 0.41 none 0.27 | lines a battle 4.9 | n 200
+ms 5.4 9.1
