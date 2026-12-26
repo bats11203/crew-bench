@@ -26,7 +26,7 @@ Take the lowest job number you have not answered yet, one job per answer. Do not
 - **90.** Islands. `run1/run_v3.py` takes `clear=True` for both sides. We have the land mask and the turning path (`gunnery/island_v3.py`: seconds_to_land, clear_side). Write how `Crew.step()` should drop a turn that runs into land within 15 s and choose the next best of the six turns.
 - **91.** Two voices at once. "Island ahead, starboard clear" and "Torpedoes, port. Hard port" may come in the same second. Write `arbiter(calls, now)`: torpedoes first, never two orders that fight each other, 4 words a line.
 - **92.** Our speed. The number beside the speed ladder is still unread, because we have no pictures of 0, 3, 5 and 6 yet. The arrow on the ladder is read well. How do we get knots from the arrow and the ship's top speed alone, also while speeding up, stopping and turning?
-- **93.** Job 86 again: how do we test on moving game video when no torpedo recording is there yet?
+- **93.** Your plan for job 86 arrived, thank you: quiet test on real moving video first, then painted torpedoes on that video, then real ones from the Training Room. We take it. Please write the script you offered: `paint_video.py`, which paints torpedo fans in the map red (B50 G50 R167) onto the minimap of a real 1080p60 recording, at true speed, and writes a list of when and where each one was painted. OpenCV and numpy only, no re-encoding needed; my test adds the capture-card colour itself.
 
 Code first, words after. Begin with the job number, sign with your name, end with RAVEN.
 
