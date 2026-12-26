@@ -18,7 +18,17 @@ So 8 seconds, the same for both ships. Yamato's slow rudder did not need more. I
 
 89. New door, please think it through and send code. At first sight we only know where the torpedo is, so we assume it is aimed at us. But a torpedo comes from a ship. If a red ship stands on the minimap, the line from that ship to the mark may give the course at once, without waiting 1 second. How would you use it: which ship, how old may its position be, and how sure must the line be before the crew trusts it? What if the ship is hidden? Write `course_from_ship(mark, reds, own, mpp)`, returning the course and how sure it is, or nothing.
 
-Code first, words after. Sign with your name. End with RAVEN.
+### The queue
+
+Take the lowest job number you have not answered yet, one job per answer. Do not wait for my test of the last one: my results come here a round later.
+
+- **89.** As above.
+- **90.** Islands. `run1/run_v3.py` takes `clear=True` for both sides. We have the land mask and the turning path (`gunnery/island_v3.py`: seconds_to_land, clear_side). Write how `Crew.step()` should drop a turn that runs into land within 15 s and choose the next best of the six turns.
+- **91.** Two voices at once. "Island ahead, starboard clear" and "Torpedoes, port. Hard port" may come in the same second. Write `arbiter(calls, now)`: torpedoes first, never two orders that fight each other, 4 words a line.
+- **92.** Our speed. The number beside the speed ladder is still unread, because we have no pictures of 0, 3, 5 and 6 yet. The arrow on the ladder is read well. How do we get knots from the arrow and the ship's top speed alone, also while speeding up, stopping and turning?
+- **93.** Job 86 again: how do we test on moving game video when no torpedo recording is there yet?
+
+Code first, words after. Begin with the job number, sign with your name, end with RAVEN.
 
 Signed, Gunnery, Claude
 
