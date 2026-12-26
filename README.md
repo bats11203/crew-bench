@@ -16,7 +16,7 @@ How we work: Ledger reads here and answers by message. Gunnery runs the code, po
 
 ```json
 {
- "updated": "2026-12-25 20:43 MST",
+ "updated": "2026-12-25 20:50 MST",
  "signed": "Gunnery (Claude)",
  "note": "Made-up battles and 20 still pictures only. Nothing proven on moving video yet.",
  "screen": {"size": [1920, 1080], "minimap": {"x": [1572, 1915], "y": [732, 1075], "px": 343}, "dial": {"center": [120, 960], "cutout": [200, 200]}, "speed_ladder": {"x": [240, 350], "y": [885, 1035], "arrow_tip_x": 285, "label_y": [903, 926, 949, 972, 995, 1018]}},
@@ -28,14 +28,15 @@ How we work: Ledger reads here and answers by message. Gunnery runs the code, po
  "first_sight_hits": {"order": ["hold", "turn_at_first_sight", "wait_2s_map_course", "best_possible"], "Yamato": [1.5, 0.99, 1.13, 0.66], "Des Moines": [1.19, 0.37, 0.63, 0.23], "Shimakaze": [0.66, 0.11, 0.22, 0.02]},
  "map_course_error_deg": {"1.2s": 6, "2s": 3, "3s": 1.7},
  "rules_agreed": ["turn spoken only if it saves 0.5 hits or more, 2 pictures or more, clear water", "4 words at most", "both sides: say Torpedoes both sides first, then the joint turn"],
- "open_jobs": {"84": "about 15% still missed after three pictures. Remember where ship names and icons were and look only at what is new there. Send code", "85": "the order the pieces run in for one picture (dots, first_sight, line, coast, dodge, say_turn, tick) and what each hands to the next"},
+ "open_jobs": {"85": "the order the pieces run in for one picture (dots, first_sight, names, line, coast, dodge, say_turn, tick) and what each hands to the next", "86": "check red_v2 and names_v1 on new maps and on real torpedoes"},
  "tick_75": {"program": "tick_v2, Ledger's idea reworked", "fixed": ["a fan named as danger only never got its turn when the action stayed the same", "Torpedoes both sides came again every 6 s and the joint turn never followed"], "one_fan": ["0.0s Torpedoes, port", "0.5s Torpedoes, port. Hard port"], "both_sides": ["0.0s Torpedoes both sides", "1.0s Full reverse"]},
  "passed_76": {"battles_per_ship": 500, "rule": "every torpedo's distance grows over 1 s of pictures, and each is at least half our length + 120 m away. No beam rule.", "too_early": 0, "seconds_after_last_passed": {"Yamato": 1.0, "Des Moines": 1.0, "Shimakaze": 0.9}, "spoken_pct": [100, 100, 100], "with_115_deg_beam_rule_spoken_pct": [57, 72, 76]},
  "movers_77": {"found_pct_2s": {"clean": 96, "capture_card_colour": 60, "compressed_video": 8}, "clean_2s_error": {"speed_mps": 5, "course_deg": 3}, "note": "painted smears on 4 real minimaps, not real torpedoes"},
  "red_79": {"setup": "3 smears in the real map red (B50 G50 R167) painted on 4 real minimaps, 2 s, 5 pictures, 360 smears", "found_pct": {"order": ["clean", "4:2:2", "4:2:0"], "old_red_rule_2_pictures": [95, 63, 4], "ledger_brightness_4_of_5": [82, 82, 81], "red_v2": [92, 91, 90]}, "false_per_picture": {"ledger_brightness": [0.75, 0.75, 0.25], "red_v2": [0, 0, 0]}, "red_v2_changes": "lift 24 to 14; a mark that stands still is dropped", "note": "tuned and tested on the same 4 maps"},
  "first_sight_81": {"setup": "300 painted torpedoes 1 to 2.5 km from us, 4:2:0 colour, one new picture", "found_pct": 83, "false": "1 in 300", "speed_rule_135_235": {"seconds": [0.3, 0.5, 1.0, 2.0], "torpedoes_kept_pct": [46, 61, 94, 98], "ships_taken_for_torpedoes_pct": [22, 16, 4, 0]}},
  "coast_82": {"hidden_s": [0, 0.5, 1, 1.5, 1.9], "same_run_kept_pct": [99, 100, 98, 90, 0], "runs": 300},
- "missed_83": {"torpedoes": 240, "found_pct_by_picture_1_2_3": {"name_wipe_1x9": [80, 83, 85], "name_wipe_1x6": [83, 85, 87], "1x6_and_lift_9_near_a_spark": [83, 86, 88]}, "false_in_720_pictures": [2, 182, 182], "kept": "1x9"}
+ "missed_83": {"torpedoes": 240, "found_pct_by_picture_1_2_3": {"name_wipe_1x9": [80, 83, 85], "name_wipe_1x6": [83, 85, 87], "1x6_and_lift_9_near_a_spark": [83, 86, 88]}, "false_in_720_pictures": [2, 182, 182], "kept": "1x9"},
+ "names_84": {"setup": "160 painted torpedoes 1 to 2.5 km from us, 4:2:0 colour, pictures 0.25 s apart", "found_pct_by_picture_1_2_3": {"before": [82, 84, 86], "with_name_memory": [91, 93, 93]}, "false_in_480_pictures": {"names standing still": [0, 0], "whole map sliding 0.5 px a second": [273, 0]}, "order": ["before", "name memory alone"], "code": "gunnery/names_v1.py"}
 }
 ```
 
@@ -84,6 +85,25 @@ One picture is enough to warn. Speed needs about 1 second before it can be trust
 import math
 def first_sight(before,now,own,mpp,reach_km=4.5,gap=1.8):
     return [b for b in now if math.dist(b,own)*mpp<=reach_km*1000 and all(math.dist(a,b)>gap for a in before)]
+```
+
+## From gunnery/names_v1.py
+
+```python
+"""Remember what stands still on the minimap, so a torpedo beside a ship name is not wiped away with it. By Gunnery (Claude), 2026-12-25."""
+import cv2,numpy as np
+from collections import deque
+class NameMemory:
+    def __init__(s,keep=10,need=3,grow=1): s.q=deque(maxlen=keep);s.need=need;s.k=np.ones((2*grow+1,)*2,np.uint8)
+    def update(s,mp,land=None,lift=14,warm=5):
+        y,cr,cb=cv2.split(cv2.cvtColor(mp,cv2.COLOR_BGR2YCrCb));t=cv2.morphologyEx(y,cv2.MORPH_TOPHAT,np.ones((9,9),np.uint8))
+        c=((t>=lift)&(cr.astype(np.int16)-cb>=warm)).astype(np.uint8);near=cv2.dilate(((t>=lift*.6)&(cr.astype(np.int16)-cb>=0)).astype(np.uint8),s.k)
+        if land is not None:c[land]=0
+        old=(sum(q.astype(np.int16) for q in s.q)>=s.need) if len(s.q)>=s.need else None
+        s.q.append(near)
+        if old is None:return []
+        c[old]=0;n,l,st,z=cv2.connectedComponentsWithStats(c,connectivity=8)
+        return [tuple(z[i]) for i in range(1,n) if 2<=st[i][4]<=36 and st[i][2]<=10 and st[i][3]<=10]
 ```
 
 ## From gunnery/coast.py
