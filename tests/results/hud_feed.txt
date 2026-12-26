@@ -1,0 +1,4 @@
+Job 104, hud_feed.py by Ledger, sender and receiver on one cloud machine, made-up 1080p60 clip, 10 s each. SEEN.
+4, 10, 15 pictures a second: 40 of 40, 100 of 100, 150 of 150 arrived, none lost, never more than 48 ms behind the clip.
+Fault: speed ladder unpacked as 110x150, must be 150 high x 110 wide. Fixed in feed/hud_feed.py; all three cuts then equal the source.
+wire_ms (5 to 17 ms middle) is too high: the echo waits while the sender reads the video.
