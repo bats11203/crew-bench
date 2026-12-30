@@ -1,0 +1,28 @@
+Reconstructed equivalent settings, one launch at a time. Capture redirection omitted. Original server-side commands were supplied in chat, not independently captured.
+
+MTP-2
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 2
+
+MTP-3
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 3
+
+MTP-4
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 4
+
+MTP-3 FA OFF
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 3 -fa off
+
+MTP-4 FA OFF
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 4 -fa off
+
+MTP-3 P10
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-p-min 0.10
+
+MTP-3 P50
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-p-min 0.50
+
+MTP-3 recheck
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type draft-mtp --spec-draft-n-max 3
+
+Baseline
+& "C:\HAL\llama\llama-server.exe" -m "C:\HAL\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" -ngl 99 -c 32768 -np 1 --host 127.0.0.1 --port 8080 --alias hal --jinja --spec-type none
